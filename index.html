@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Encantado de Combinações de Cores para Crochê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #FDF8F0;
+      --warm-white: #FFFDF7;
+      --blush: #F2C1B6;
+      --rose: #D4849A;
+      --deep-rose: #9E4A6B;
+      --sage: #A9B89E;
+      --forest: #4A7C59;
+      --mustard: #D4A017;
+      --rust: #B7410E;
+      --mocha: #8B5E3C;
+      --charcoal: #36454F;
+      --text-dark: #2C2C2C;
+      --text-mid: #555555;
+      --text-light: #888888;
+      --shadow: rgba(0,0,0,0.08);
+      --shadow-md: rgba(0,0,0,0.15);
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FDF0E8 0%, #F7E8F0 30%, #E8F0F7 60%, #E8F7EE 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(242,193,182,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(169,184,158,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 800px;
+    }
+
+    .hero h1 span {
+      font-style: italic;
+      color: var(--deep-rose);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-mid);
+      max-width: 600px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-yarn-dots {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .yarn-dot {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .yarn-dot:hover { transform: scale(1.2) translateY(-4px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--deep-rose);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 248, 240, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 132, 154, 0.2);
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: var(--deep-rose);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      background: var(--blush);
+      color: var(--deep-rose);
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ===== TEORIA DAS CORES ===== */
+    #teoria { background: var(--warm-white); }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .theory-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .theory-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--card-accent, linear-gradient(90deg, var(--rose), var(--blush)));
+    }
+    .theory-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px var(--shadow-md);
+    }
+
+    .theory-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .theory-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .theory-card p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .color-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream);
+      border-radius: 50px;
+      padding: 4px 10px 4px 4px;
+      font-size: 0.75rem;
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+
+    .chip-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ===== PALETAS SAZONAIS ===== */
+    #sazonais { background: var(--cream); }
+
+    .season-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .season-tab {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 2px solid transparent;
+      background: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      color: var(--text-mid);
+    }
+    .season-tab.active, .season-tab:hover {
+      border-color: var(--rose);
+      color: var(--deep-rose);
+      background: var(--blush);
+    }
+
+    .season-content { display: none; }
+    .season-content.active { display: block; }
+
+    .season-palettes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .palette-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .palette-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--shadow-md);
+    }
+
+    .palette-swatches {
+      display: flex;
+      height: 80px;
+    }
+
+    .swatch {
+      flex: 1;
+      position: relative;
+      transition: flex 0.3s ease;
+    }
+    .palette-card:hover .swatch:hover { flex: 2; }
+
+    .swatch-label {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .palette-card:hover .swatch-label { opacity: 1; }
+
+    .palette-info {
+      padding: 20px;
+    }
+
+    .palette-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .palette-desc {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      margin-bottom: 12px;
+    }
+
+    .palette-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: var(--cream);
+      color: var(--text-mid);
+    }
+
+    .palette-hex-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hex-badge {
+      font-size: 0.65rem;
+      font-family: monospace;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: white;
+      font-weight: 700;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    /* ===== ESTILOS ===== */
+    #estilos { background: var(--warm-white); }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .style-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .style-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px var(--shadow-md);
+    }
+
+    .style-header {
+      padding: 32px 28px 24px;
+      position: relative;
+    }
+
+    .style-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .style-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .style-tagline {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .style-body {
+      background: white;
+      padding: 24px 28px;
+    }
+
+    .style-colors {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .style-color-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .style-color-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .style-color-name {
+      font-size: 0.65rem;
+      color: var(--text-light);
+      text-align: center;
+      max-width: 50px;
+    }
+
+    .style-projects {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+    }
+
+    .style-projects strong {
+      color: var(--text-dark);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== CÍRCULO CROMÁTICO INTERATIVO ===== */
+    #circulo { background: var(--cream); }
+
+    .wheel-container {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .wheel-canvas-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    #colorWheel {
+      border-radius: 50%;
+      cursor: crosshair;
+    }
+
+    .wheel-info {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .wheel-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .harmony-types {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .harmony-btn {
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      background: white;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .harmony-btn.active, .harmony-btn:hover {
+      border-color: var(--rose);
+      background: var(--blush);
+    }
+
+    .harmony-btn-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .harmony-btn-text strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+    .harmony-btn-text span {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+    }
+
+    .selected-harmony-result {
+      margin-top: 24px;
+      padding: 20px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+
+    .selected-harmony-result h4 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 12px;
+    }
+
+    .harmony-colors-display {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .harmony-color-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .harmony-color-circle {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .harmony-color-hex {
+      font-size: 0.65rem;
+      font-family: monospace;
+      color: var(--text-mid);
+    }
+
+    /* ===== TENDÊNCIAS 2025 ===== */
+    #tendencias { background: var(--warm-white); }
+
+    .trends-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .trend-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .trend-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px var(--shadow-md);
+    }
+
+    .trend-swatch {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .trend-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .trend-info p {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+
+    .trend-perfect {
+      font-size: 0.75rem;
+      color: var(--rose);
+      font-weight: 700;
+    }
+
+    /* ===== COMBINAÇÕES MÁGICAS ===== */
+    #combinacoes { background: var(--cream); }
+
+    .combo-filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--sage);
+      background: transparent;
+      color: var(--text-mid);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: white;
+    }
+
+    .combos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .combo-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .combo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--shadow-md);
+    }
+
+    .combo-bar {
+      display: flex;
+      height: 60px;
+    }
+
+    .combo-body {
+      padding: 20px 24px;
+    }
+
+    .combo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .combo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+    }
+
+    .combo-level {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+    .level-iniciante { background: #E8F5E9; color: #2E7D32; }
+    .level-intermediario { background: #FFF3E0; color: #E65100; }
+    .level-avancado { background: #FCE4EC; color: #880E4F; }
+
+    .combo-desc {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      margin-bottom: 12px;
+    }
+
+    .combo-use {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+    }
+    .combo-use strong {
+      color: var(--text-dark);
+    }
+
+    /* ===== DICAS PRÁTICAS ===== */
+    #dicas { background: var(--warm-white); }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .tip-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 16px var(--shadow);
+      border-left: 4px solid var(--rose);
+      transition: transform 0.3s;
+    }
+    .tip-card:hover { transform: translateY(-4px); }
+
+    .tip-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--blush);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .tip-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .tip-card p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ===== GRÁFICO ===== */
+    #grafico { background: var(--cream); }
+
+    .chart-wrapper {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 4px 20px var(--shadow);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .chart-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .chart-subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+    }
+
+    /* ===== FERRAMENTA DE COR ===== */
+    #ferramenta { background: var(--warm-white); }
+
+    .tool-container {
+      background: white;
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: 0 4px 20px var(--shadow);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .tool-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .tool-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .tool-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .tool-select, .tool-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #E8E0D8;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+    }
+    .tool-select:focus, .tool-input:focus {
+      outline: none;
+      border-color: var(--rose);
+    }
+
+    .color-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .color-input {
+      width: 56px; height: 42px;
+      border: 2px solid #E8E0D8;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .generate-btn {
+      background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(158, 74, 107, 0.3);
+    }
+    .generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(158, 74, 107, 0.4);
+    }
+
+    .result-palette {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .result-color {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-circle {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .result-circle:hover { transform: scale(1.1); }
+
+    .result-hex {
+      font-size: 0.65rem;
+      font-family: monospace;
+      color: var(--text-mid);
+    }
+
+    .result-name {
+      font-size: 0.7rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      text-align: center;
+      max-width: 70px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    footer .footer-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--blush);
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      max-width: 500px;
+      margin: 0 auto 16px;
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    footer .footer-links a {
+      color: var(--blush);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* ===== TOOLTIP ===== */
+    .tooltip {
+      position: relative;
+    }
+    .tooltip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--charcoal);
+      color: white;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .tooltip:hover::after { opacity: 1; }
+
+    /* ===== COPY TOAST ===== */
+    #copyToast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--forest);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    #copyToast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      section { padding: 56px 16px; }
+      .wheel-container { flex-direction: column; align-items: center; }
+      .tool-container { padding: 24px 20px; }
+      .nav-links { display: none; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .fade-target {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-target.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-badge">✨ Guia Completo 2025</div>
+  <h1>Guia <span>Encantado</span> de<br/>Combinações de Cores<br/>para Crochê</h1>
+  <p class="hero-subtitle">Descubra paletas harmoniosas, tendências da temporada e a teoria das cores aplicada ao seu artesanato favorito.</p>
+
+  <div class="hero-yarn-dots">
+    <div class="yarn-dot tooltip" style="background:#B7410E" data-tip="Ferrugem"></div>
+    <div class="yarn-dot tooltip" style="background:#D4A017" data-tip="Mostarda"></div>
+    <div class="yarn-dot tooltip" style="background:#708238" data-tip="Oliva"></div>
+    <div class="yarn-dot tooltip" style="background:#A9B89E" data-tip="Sálvia"></div>
+    <div class="yarn-dot tooltip" style="background:#4A7C59" data-tip="Floresta"></div>
+    <div class="yarn-dot tooltip" style="background:#001F54" data-tip="Marinho"></div>
+    <div class="yarn-dot tooltip" style="background:#580F41" data-tip="Berinjela"></div>
+    <div class="yarn-dot tooltip" style="background:#9E4A6B" data-tip="Rosa Profundo"></div>
+    <div class="yarn-dot tooltip" style="background:#F2C1B6" data-tip="Blush"></div>
+    <div class="yarn-dot tooltip" style="background:#FDF5E6" data-tip="Creme"></div>
+    <div class="yarn-dot tooltip" style="background:#B87333" data-tip="Cobre"></div>
+    <div class="yarn-dot tooltip" style="background:#8B5E3C" data-tip="Mocha"></div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Paletas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Estilos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Estações</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Tendências</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#inicio">🧶 Crochê & Cores</a>
+    <ul class="nav-links">
+      <li><a href="#teoria">Teoria</a></li>
+      <li><a href="#sazonais">Sazonais</a></li>
+      <li><a href="#estilos">Estilos</a></li>
+      <li><a href="#tendencias">Tendências</a></li>
+      <li><a href="#combinacoes">Combinações</a></li>
+      <li><a href="#ferramenta">Ferramenta</a></li>
+      <li><a href="#dicas">Dicas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== TEORIA DAS CORES ===== -->
+<section id="teoria">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">🎨 Fundamentos</div>
+      <h2 class="section-title">Teoria das Cores no Crochê</h2>
+      <p class="section-desc">Entenda os princípios que transformam simples fios em obras de arte harmoniosas e visualmente encantadoras.</p>
+    </div>
+
+    <div class="theory-grid">
+      <div class="theory-card fade-target" style="--card-accent: linear-gradient(90deg, #9E4A6B, #F2C1B6)">
+        <div class="theory-icon" style="background:#FCE4EC">🔴</div>
+        <h3>Cores Complementares</h3>
+        <p>Cores opostas no círculo cromático criam contraste máximo e vibrância. Perfeitas para projetos que precisam de energia e destaque visual.</p>
+        <div class="color-chips">
+          <div class="chip"><div class="chip-dot" style="background:#001F54"></div>Azul + Laranja</div>
+          <div class="chip"><div class="chip-dot" style="background:#800020"></div>Vermelho + Verde</div>
+          <div class="chip"><div class="chip-dot" style="background:#580F41"></div>Roxo + Amarelo</div>
+        </div>
+      </div>
+
+      <div class="theory-card fade-target" style="--card-accent: linear-gradient(90deg, #4A7C59, #A9B89E)">
+        <div class="theory-icon" style="background:#E8F5E9">🌿</div>
+        <h3>Cores Análogas</h3>
+        <p>Três cores vizinhas no círculo cromático. Criam harmonia natural e suavidade, ideais para projetos relaxantes e elegantes.</p>
+        <div class="color-chips">
+          <div class="chip"><div class="chip-dot" style="background:#4A7C59"></div>Verde + Azul</div>
+          <div class="chip"><div class="chip-dot" style="background:#D4A017"></div>Amarelo + Laranja</div>
+          <div class="chip"><div class="chip-dot" style="background:#9E4A6B"></div>Rosa + Roxo</div>
+        </div>
+      </div>
+
+      <div class="theory-card fade-target" style="--card-accent: linear-gradient(90deg, #D4A017, #B7410E)">
+        <div class="theory-icon" style="background:#FFF8E1">✨</div>
+        <h3>Cores Triádicas</h3>
+        <p>Três cores igualmente espaçadas no círculo. Equilibradas e vibrantes ao mesmo tempo — ótimas para projetos coloridos e modernos.</p>
+        <div class="color-chips">
+          <div class="chip"><div class="chip-dot" style="background:#CC0000"></div>Vermelho + Azul + Amarelo</div>
+          <div class="chip"><div class="chip-dot" style="background:#FF7518"></div>Laranja + Verde + Roxo</div>
+        </div>
+      </div>
+
+      <div class="theory-card fade-target" style="--card-accent: linear-gradient(90deg, #8B5E3C, #D2B48C)">
+        <div class="theory-icon" style="background:#FFF3E0">🌙</div>
+        <h3>Monocromático</h3>
+        <p>Variações de tom, matiz e sombra de uma única cor. Sofisticado e coeso, cria profundidade sem complexidade.</p>
+        <div class="color-chips">
+          <div class="chip"><div class="chip-dot" style="background:#F2C1B6"></div>Blush → Rosa → Vinho</div>
+          <div class="chip"><div class="chip-dot" style="background:#A9B89E"></div>Sálvia → Oliva → Floresta</div>
+        </div>
+      </div>
+
+      <div class="theory-card fade-target" style="--card-accent: linear-gradient(90deg, #36454F, #888)">
+        <div class="theory-icon" style="background:#ECEFF1">⚖️</div>
+        <h3>Neutros + Destaque</h3>
+        <p>Base neutra (creme, cinza, bege) com uma cor de destaque vibrante. A fórmula mais segura e elegante para iniciantes.</p>
+        <div class="color-chips">
+          <div class="chip"><div class="chip-dot" style="background:#FDF5E6"></div>Creme + Coral</div>
+          <div class="chip"><div class="chip-dot" style="background:#B0B0B0"></div>Cinza + Teal</div>
+          <div class="chip"><div class="chip-dot" style="background:#D2B48C"></div>Taupe + Mostarda</div>
+        </div>
+      </div>
+
+      <div class="theory-card fade-target" style="--card-accent: linear-gradient(90deg, #B87333, #DAA520)">
+        <div class="theory-icon" style="background:#FFF8E1">🌈</div>
+        <h3>Gradiente / Ombré</h3>
+        <p>Transição suave de uma cor clara para escura da mesma família. Cria movimento e profundidade em mantas, xales e peças maiores.</p>
+        <div class="color-chips">
+          <div class="chip"><div class="chip-dot" style="background:#F2C1B6"></div>Blush → Vinho</div>
+          <div class="chip"><div class="chip-dot" style="background:#87CEEB"></div>Céu → Marinho</div>
+          <div class="chip"><div class="chip-dot" style="background:#90EE90"></div>Menta → Floresta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PALETAS SAZONAIS ===== -->
+<section id="sazonais">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">🌸 Estações</div>
+      <h2 class="section-title">Paletas por Estação do Ano</h2>
+      <p class="section-desc">Cada estação traz sua própria paleta de inspiração. Escolha a que combina com o seu projeto atual.</p>
+    </div>
+
+    <div class="season-tabs">
+      <button class="season-tab active" onclick="showSeason('primavera', this)">🌸 Primavera</button>
+      <button class="season-tab" onclick="showSeason('verao', this)">☀️ Verão</button>
+      <button class="season-tab" onclick="showSeason('outono', this)">🍂 Outono</button>
+      <button class="season-tab" onclick="showSeason('inverno', this)">❄️ Inverno</button>
+    </div>
+
+    <!-- PRIMAVERA -->
+    <div class="season-content active" id="season-primavera">
+      <div class="season-palettes">
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#F4A8CF"><span class="swatch-label">Rosa Ilusão</span></div>
+            <div class="swatch" style="background:#B19CD9"><span class="swatch-label">Lilás</span></div>
+            <div class="swatch" style="background:#94DE8B"><span class="swatch-label">Verde Suave</span></div>
+            <div class="swatch" style="background:#FDF5E6"><span class="swatch-label">Creme</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Jardim em Flor</div>
+            <div class="palette-desc">Pastéis delicados que evocam flores de cerejeira e campos floridos.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#F4A8CF">#F4A8CF</span>
+              <span class="hex-badge" style="background:#B19CD9">#B19CD9</span>
+              <span class="hex-badge" style="background:#94DE8B; color:#333">#94DE8B</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Iniciante</span><span class="tag">Bebê</span><span class="tag">Xales</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#FFB6C1"><span class="swatch-label">Rosa Bebê</span></div>
+            <div class="swatch" style="background:#98FB98"><span class="swatch-label">Verde Menta</span></div>
+            <div class="swatch" style="background:#FFEAA7"><span class="swatch-label">Amarelo Suave</span></div>
+            <div class="swatch" style="background:#E0F4FF"><span class="swatch-label">Azul Céu</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Manhã de Primavera</div>
+            <div class="palette-desc">Tons frescos e alegres para peças leves e arejadas.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#FFB6C1">#FFB6C1</span>
+              <span class="hex-badge" style="background:#98FB98; color:#333">#98FB98</span>
+              <span class="hex-badge" style="background:#FFEAA7; color:#333">#FFEAA7</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Iniciante</span><span class="tag">Roupas</span><span class="tag">Acessórios</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#E8B4B8"><span class="swatch-label">Blush Rosé</span></div>
+            <div class="swatch" style="background:#A8D8EA"><span class="swatch-label">Azul Água</span></div>
+            <div class="swatch" style="background:#AA96DA"><span class="swatch-label">Lavanda</span></div>
+            <div class="swatch" style="background:#FCBAD3"><span class="swatch-label">Rosa Chiclete</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Conto de Fadas</div>
+            <div class="palette-desc">Paleta romântica e etérea, perfeita para peças delicadas e presentes especiais.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#E8B4B8">#E8B4B8</span>
+              <span class="hex-badge" style="background:#A8D8EA; color:#333">#A8D8EA</span>
+              <span class="hex-badge" style="background:#AA96DA">#AA96DA</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Romântico</span><span class="tag">Presentes</span><span class="tag">Decoração</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#FF9A9E"><span class="swatch-label">Coral Rosado</span></div>
+            <div class="swatch" style="background:#A1C4FD"><span class="swatch-label">Azul Periwinkle</span></div>
+            <div class="swatch" style="background:#C3E6CB"><span class="swatch-label">Verde Água</span></div>
+            <div class="swatch" style="background:#FFECD2"><span class="swatch-label">Pêssego</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Brisa Floral</div>
+            <div class="palette-desc">Combinação vibrante mas suave, inspirada em jardins tropicais na primavera.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#FF9A9E">#FF9A9E</span>
+              <span class="hex-badge" style="background:#A1C4FD; color:#333">#A1C4FD</span>
+              <span class="hex-badge" style="background:#FFECD2; color:#333">#FFECD2</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Vibrante</span><span class="tag">Bolsas</span><span class="tag">Verão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERÃO -->
+    <div class="season-content" id="season-verao">
+      <div class="season-palettes">
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#00B4D8"><span class="swatch-label">Azul Oceano</span></div>
+            <div class="swatch" style="background:#0077B6"><span class="swatch-label">Azul Profundo</span></div>
+            <div class="swatch" style="background:#90E0EF"><span class="swatch-label">Azul Claro</span></div>
+            <div class="swatch" style="background:#F5F5DC"><span class="swatch-label">Areia</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Beira-Mar</div>
+            <div class="palette-desc">Tons do oceano e da areia para peças de verão com alma praiana.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#00B4D8">#00B4D8</span>
+              <span class="hex-badge" style="background:#0077B6">#0077B6</span>
+              <span class="hex-badge" style="background:#F5F5DC; color:#333">#F5F5DC</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Praia</span><span class="tag">Bolsas</span><span class="tag">Tops</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#FF6B6B"><span class="swatch-label">Coral Vivo</span></div>
+            <div class="swatch" style="background:#FFE66D"><span class="swatch-label">Amarelo Sol</span></div>
+            <div class="swatch" style="background:#4ECDC4"><span class="swatch-label">Turquesa</span></div>
+            <div class="swatch" style="background:#FFFFFF"><span class="swatch-label">Branco</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Festa Tropical</div>
+            <div class="palette-desc">Cores vibrantes e alegres que capturam a energia do verão brasileiro.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#FF6B6B">#FF6B6B</span>
+              <span class="hex-badge" style="background:#FFE66D; color:#333">#FFE66D</span>
+              <span class="hex-badge" style="background:#4ECDC4">#4ECDC4</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Vibrante</span><span class="tag">Acessórios</span><span class="tag">Festa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#F7DC6F"><span class="swatch-label">Limão</span></div>
+            <div class="swatch" style="background:#82E0AA"><span class="swatch-label">Verde Lima</span></div>
+            <div class="swatch" style="background:#85C1E9"><span class="swatch-label">Azul Suave</span></div>
+            <div class="swatch" style="background:#FAD7A0"><span class="swatch-label">Pêssego</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Sorbet de Verão</div>
+            <div class="palette-desc">Tons refrescantes como sorvetes coloridos, perfeitos para peças leves.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#F7DC6F; color:#333">#F7DC6F</span>
+              <span class="hex-badge" style="background:#82E0AA; color:#333">#82E0AA</span>
+              <span class="hex-badge" style="background:#85C1E9; color:#333">#85C1E9</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Candy Colors</span><span class="tag">Roupas</span><span class="tag">Bebê</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#FF8C42"><span class="swatch-label">Laranja Pôr do Sol</span></div>
+            <div class="swatch" style="background:#FF3C38"><span class="swatch-label">Vermelho Flamingo</span></div>
+            <div class="swatch" style="background:#FFC300"><span class="swatch-label">Amarelo Ouro</span></div>
+            <div class="swatch" style="background:#2C3E50"><span class="swatch-label">Azul Noite</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Pôr do Sol</div>
+            <div class="palette-desc">Gradiente quente inspirado nos pôres do sol deslumbrantes do verão.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#FF8C42">#FF8C42</span>
+              <span class="hex-badge" style="background:#FF3C38">#FF3C38</span>
+              <span class="hex-badge" style="background:#FFC300; color:#333">#FFC300</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Dramático</span><span class="tag">Mantas</span><span class="tag">Decoração</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTONO -->
+    <div class="season-content" id="season-outono">
+      <div class="season-palettes">
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#B7410E"><span class="swatch-label">Ferrugem</span></div>
+            <div class="swatch" style="background:#FDF5E6"><span class="swatch-label">Creme</span></div>
+            <div class="swatch" style="background:#D2B48C"><span class="swatch-label">Taupe Quente</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Ferrugem & Creme</div>
+            <div class="palette-desc">Clássico atemporal que evoca folhas caindo e tardes aconchegantes.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#B7410E">#B7410E</span>
+              <span class="hex-badge" style="background:#FDF5E6; color:#333">#FDF5E6</span>
+              <span class="hex-badge" style="background:#D2B48C; color:#333">#D2B48C</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Iniciante</span><span class="tag">Mantas</span><span class="tag">Xales</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#D4A017"><span class="swatch-label">Mostarda</span></div>
+            <div class="swatch" style="background:#708238"><span class="swatch-label">Oliva</span></div>
+            <div class="swatch" style="background:#E6D9B6"><span class="swatch-label">Bege Suave</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Cabana na Floresta</div>
+            <div class="palette-desc">Tons terrosos e naturais que remetem a uma caminhada no bosque outonal.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#D4A017; color:#333">#D4A017</span>
+              <span class="hex-badge" style="background:#708238">#708238</span>
+              <span class="hex-badge" style="background:#E6D9B6; color:#333">#E6D9B6</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Terroso</span><span class="tag">Acessórios</span><span class="tag">Bolsas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#800020"><span class="swatch-label">Bordô</span></div>
+            <div class="swatch" style="background:#F2C1B6"><span class="swatch-label">Blush</span></div>
+            <div class="swatch" style="background:#FAEBD7"><span class="swatch-label">Marfim</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Romance Outonal</div>
+            <div class="palette-desc">O drama do bordô suavizado pelo blush e marfim — elegante e feminino.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#800020">#800020</span>
+              <span class="hex-badge" style="background:#F2C1B6">#F2C1B6</span>
+              <span class="hex-badge" style="background:#FAEBD7; color:#333">#FAEBD7</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Romântico</span><span class="tag">Casacos</span><span class="tag">Xales</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#580F41"><span class="swatch-label">Berinjela</span></div>
+            <div class="swatch" style="background:#FFD700"><span class="swatch-label">Ouro</span></div>
+            <div class="swatch" style="background:#E0E0E0"><span class="swatch-label">Cinza Pálido</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Luxo Real</div>
+            <div class="palette-desc">Berinjela profundo com toques de ouro — sofisticado e inesquecível.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#580F41">#580F41</span>
+              <span class="hex-badge" style="background:#FFD700; color:#333">#FFD700</span>
+              <span class="hex-badge" style="background:#E0E0E0; color:#333">#E0E0E0</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Luxo</span><span class="tag">Ponchos</span><span class="tag">Presentes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVERNO -->
+    <div class="season-content" id="season-inverno">
+      <div class="season-palettes">
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#001F54"><span class="swatch-label">Marinho</span></div>
+            <div class="swatch" style="background:#B87333"><span class="swatch-label">Cobre</span></div>
+            <div class="swatch" style="background:#B0B0B0"><span class="swatch-label">Cinza Pedra</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Noite de Inverno</div>
+            <div class="palette-desc">O azul profundo do céu noturno com o brilho quente do cobre.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#001F54">#001F54</span>
+              <span class="hex-badge" style="background:#B87333">#B87333</span>
+              <span class="hex-badge" style="background:#B0B0B0; color:#333">#B0B0B0</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Sofisticado</span><span class="tag">Mantas</span><span class="tag">Gorros</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#36454F"><span class="swatch-label">Carvão</span></div>
+            <div class="swatch" style="background:#CC5500"><span class="swatch-label">Laranja Queimado</span></div>
+            <div class="swatch" style="background:#F5F5F5"><span class="swatch-label">Branco Suave</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Lareira Acesa</div>
+            <div class="palette-desc">O calor da lareira contra o frio do inverno — aconchegante e moderno.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#36454F">#36454F</span>
+              <span class="hex-badge" style="background:#CC5500">#CC5500</span>
+              <span class="hex-badge" style="background:#F5F5F5; color:#333">#F5F5F5</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Masculino</span><span class="tag">Cachecóis</span><span class="tag">Gorros</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#4E3629"><span class="swatch-label">Chocolate</span></div>
+            <div class="swatch" style="background:#C48B9F"><span class="swatch-label">Rosa Empoeirado</span></div>
+            <div class="swatch" style="background:#F5F5DC"><span class="swatch-label">Bege</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Chocolate Quente</div>
+            <div class="palette-desc">Vintage e confortável — como uma tarde com chocolate quente e crochê.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#4E3629">#4E3629</span>
+              <span class="hex-badge" style="background:#C48B9F">#C48B9F</span>
+              <span class="hex-badge" style="background:#F5F5DC; color:#333">#F5F5DC</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Vintage</span><span class="tag">Bebê</span><span class="tag">Cestos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-card fade-target">
+          <div class="palette-swatches">
+            <div class="swatch" style="background:#8B5E3C"><span class="swatch-label">Mocha Mousse</span></div>
+            <div class="swatch" style="background:#FDF5E6"><span class="swatch-label">Creme</span></div>
+            <div class="swatch" style="background:#B87333"><span class="swatch-label">Cobre</span></div>
+          </div>
+          <div class="palette-info">
+            <div class="palette-name">Café & Creme</div>
+            <div class="palette-desc">Paleta Pantone 2025! Mocha Mousse com creme e cobre — tendência máxima.</div>
+            <div class="palette-hex-row">
+              <span class="hex-badge" style="background:#8B5E3C">#8B5E3C</span>
+              <span class="hex-badge" style="background:#FDF5E6; color:#333">#FDF5E6</span>
+              <span class="hex-badge" style="background:#B87333">#B87333</span>
+            </div>
+            <div class="palette-tags">
+              <span class="tag">Tendência 2025</span><span class="tag">Cardigãs</span><span class="tag">Mantas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ESTILOS ===== -->
+<section id="estilos">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">🎭 Estilos</div>
+      <h2 class="section-title">Paletas por Estilo Estético</h2>
+      <p class="section-desc">Cada estilo tem sua identidade cromática. Encontre o que fala com a sua alma criativa.</p>
+    </div>
+
+    <div class="styles-grid">
+      <!-- BOHO -->
+      <div class="style-card fade-target">
+        <div class="style-header" style="background: linear-gradient(135deg, #8B5E3C, #D4A017)">
+          <div class="style-emoji">🌾</div>
+          <div class="style-name">Boho Chic</div>
+          <div class="style-tagline">Terra, liberdade e natureza</div>
+        </div>
+        <div class="style-body">
+          <div class="style-colors">
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#8B5E3C"></div>
+              <div class="style-color-name">Mocha</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#D4A017"></div>
+              <div class="style-color-name">Ocre</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#B7410E"></div>
+              <div class="style-color-name">Terracota</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#708238"></div>
+              <div class="style-color-name">Verde Musgo</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#FDF5E6"></div>
+              <div class="style-color-name">Creme</div>
+            </div>
+          </div>
+          <div class="style-projects">
+            <strong>Projetos Ideais</strong>
+            Mantas de granny square, bolsas de macramê, xales franjeados, tapetes, cestos decorativos
+          </div>
+        </div>
+      </div>
+
+      <!-- COTTAGECORE -->
+      <div class="style-card fade-target">
+        <div class="style-header" style="background: linear-gradient(135deg, #4A7C59, #A9B89E)">
+          <div class="style-emoji">🌿</div>
+          <div class="style-name">Cottagecore</div>
+          <div class="style-tagline">Campo, flores e nostalgia</div>
+        </div>
+        <div class="style-body">
+          <div class="style-colors">
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#A9B89E"></div>
+              <div class="style-color-name">Sálvia</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#F2C1B6"></div>
+              <div class="style-color-name">Blush</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#4E3629"></div>
+              <div class="style-color-name">Castanho</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#87CEEB"></div>
+              <div class="style-color-name">Azul Céu</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#FAEBD7"></div>
+              <div class="style-color-name">Marfim</div>
+            </div>
+          </div>
+          <div class="style-projects">
+            <strong>Projetos Ideais</strong>
+            Toalhas de mesa, cestos de flores, amigurumis de cogumelos, aventais, porta-copos florais
+          </div>
+        </div>
+      </div>
+
+      <!-- VINTAGE -->
+      <div class="style-card fade-target">
+        <div class="style-header" style="background: linear-gradient(135deg, #9E4A6B, #C48B9F)">
+          <div class="style-emoji">🌹</div>
+          <div class="style-name">Vintage Retrô</div>
+          <div class="style-tagline">Nostalgia e elegância clássica</div>
+        </div>
+        <div class="style-body">
+          <div class="style-colors">
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#9E4A6B"></div>
+              <div class="style-color-name">Vinho Rosa</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#DAA520"></div>
+              <div class="style-color-name">Dourado</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#4682B4"></div>
+              <div class="style-color-name">Azul Aço</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#228B22"></div>
+              <div class="style-color-name">Verde Esmeralda</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#FFF8DC"></div>
+              <div class="style-color-name">Creme Antigo</div>
+            </div>
+          </div>
+          <div class="style-projects">
+            <strong>Projetos Ideais</strong>
+            Granny squares coloridos, colchas, bolsas de mão, tapetes redondos, porta-objetos
+          </div>
+        </div>
+      </div>
+
+      <!-- MINIMALISTA -->
+      <div class="style-card fade-target">
+        <div class="style-header" style="background: linear-gradient(135deg, #36454F, #B0B0B0)">
+          <div class="style-emoji">🤍</div>
+          <div class="style-name">Minimalista</div>
+          <div class="style-tagline">Menos é mais, elegância pura</div>
+        </div>
+        <div class="style-body">
+          <div class="style-colors">
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#F5F5F5; border: 1px solid #ddd"></div>
+              <div class="style-color-name">Branco Suave</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#B0B0B0"></div>
+              <div class="style-color-name">Cinza Médio</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#36454F"></div>
+              <div class="style-color-name">Carvão</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#FDF5E6"></div>
+              <div class="style-color-name">Creme</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#D2B48C"></div>
+              <div class="style-color-name">Taupe</div>
+            </div>
+          </div>
+          <div class="style-projects">
+            <strong>Projetos Ideais</strong>
+            Cestos nórdicos, almofadas texturizadas, mantas de pontos em relevo, decoração escandinava
+          </div>
+        </div>
+      </div>
+
+      <!-- COLORIDO/POP -->
+      <div class="style-card fade-target">
+        <div class="style-header" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4)">
+          <div class="style-emoji">🌈</div>
+          <div class="style-name">Colorido & Pop</div>
+          <div class="style-tagline">Alegria, cor e personalidade</div>
+        </div>
+        <div class="style-body">
+          <div class="style-colors">
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#FF6B6B"></div>
+              <div class="style-color-name">Coral Vivo</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#FFE66D"></div>
+              <div class="style-color-name">Amarelo Sol</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#4ECDC4"></div>
+              <div class="style-color-name">Turquesa</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#A29BFE"></div>
+              <div class="style-color-name">Lavanda Pop</div>
+            </div>
+            <div class="style-color-item">
+              <div class="style-color-circle" style="background:#FD79A8"></div>
+              <div class="style-color-name">Rosa Neon</div>
+            </div>
+          </div>
+          <div class="style-projects">
+            <strong>Projetos Ideais</strong>
+            Granny squares arco-íris, amigurumis coloridos, bolsas de mercado, acessórios festivos
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TENDÊNCIAS 2025 ===== -->
+<section id="tendencias">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">🔥 Tendências</div>
+      <h2 class="section-title">As 12 Cores do Crochê em 2025</h2>
+      <p class="section-desc">Aprovadas pela Pantone e pelos maiores criadores do mundo — as cores que dominam os projetos de crochê este ano.</p>
+    </div>
+
+    <div class="trends-grid">
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#8B5E3C"></div>
+        <div class="trend-info">
+          <h4>Mocha Mousse</h4>
+          <p>Cor do Ano Pantone 2025. Marrom quente com nuances de chocolate e café.</p>
+          <div class="trend-perfect">✓ Cardigãs, mantas, acessórios de outono</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#800020"></div>
+        <div class="trend-info">
+          <h4>Bordô & Vinho</h4>
+          <p>Tons profundos e românticos que dominam o outono/inverno com sofisticação.</p>
+          <div class="trend-perfect">✓ Xales, cachecóis, decoração natalina</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#D4A017"></div>
+        <div class="trend-info">
+          <h4>Mostarda</h4>
+          <p>Clássico outonal com toque moderno. Combina com quase tudo.</p>
+          <div class="trend-perfect">✓ Bolsas de mercado, gorros, mantas</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#CC5500"></div>
+        <div class="trend-info">
+          <h4>Laranja Queimado</h4>
+          <p>Energia e calor em um tom terroso e sofisticado.</p>
+          <div class="trend-perfect">✓ Granny squares, cardigãs, cowls</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#A9B89E"></div>
+        <div class="trend-info">
+          <h4>Verde Sálvia</h4>
+          <p>Natureza e calma em um verde suave e versátil para o ano todo.</p>
+          <div class="trend-perfect">✓ Tops de verão, xales, meditação</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#B19CD9"></div>
+        <div class="trend-info">
+          <h4>Lavanda & Azul Névoa</h4>
+          <p>Romance vintage com toque moderno — tendência Rococo 2025.</p>
+          <div class="trend-perfect">✓ Roupas de bebê, xales delicados</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#228B22"></div>
+        <div class="trend-info">
+          <h4>Verde Floresta</h4>
+          <p>Além do sálvia, o verde profundo ancora paletas com sofisticação natural.</p>
+          <div class="trend-perfect">✓ Acessórios masculinos, decoração</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#B87333"></div>
+        <div class="trend-info">
+          <h4>Cobre & Ferrugem</h4>
+          <p>Metálico quente que adiciona luxo inesperado às peças artesanais.</p>
+          <div class="trend-perfect">✓ Acessórios, throws mistos, joias</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#FDF5E6; border: 1px solid #ddd"></div>
+        <div class="trend-info">
+          <h4>Creme & Ecru Natural</h4>
+          <p>Neutros atemporais que deixam a textura brilhar e combinam com tudo.</p>
+          <div class="trend-perfect">✓ Cardigãs rendados, mantas texturizadas</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#FF1493"></div>
+        <div class="trend-info">
+          <h4>Rosa Neon & Verde Lima</h4>
+          <p>Pops de energia para experimentação maximalista e moderna.</p>
+          <div class="trend-perfect">✓ Acessórios, granny squares modernos</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#008080"></div>
+        <div class="trend-info">
+          <h4>Petróleo & Teal Profundo</h4>
+          <p>Azuis ricos e saturados que funcionam o ano todo com profundidade.</p>
+          <div class="trend-perfect">✓ Peças oceânicas, acessórios boho</div>
+        </div>
+      </div>
+
+      <div class="trend-card fade-target">
+        <div class="trend-swatch" style="background:#CC0000"></div>
+        <div class="trend-info">
+          <h4>Vermelho Clássico</h4>
+          <p>Sempre na moda e tendo seu grande momento em 2025 — ousado e versátil.</p>
+          <div class="trend-perfect">✓ Projetos natalinos, presentes, peças statement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GRÁFICO DE POPULARIDADE ===== -->
+<section id="grafico">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">📊 Análise</div>
+      <h2 class="section-title">Popularidade das Paletas por Estilo</h2>
+      <p class="section-desc">Visualize quais combinações de cores são mais usadas em cada categoria de projeto.</p>
+    </div>
+
+    <div class="chart-wrapper fade-target">
+      <div class="chart-title">Uso de Cores por Categoria de Projeto</div>
+      <div class="chart-subtitle">Baseado em tendências de 2024–2025 nas principais plataformas de crochê</div>
+      <canvas id="colorChart" height="100"></canvas>
+    </div>
+
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+      <div class="chart-wrapper fade-target" style="padding: 24px;">
+        <div class="chart-title" style="font-size: 1rem;">Tipos de Harmonia Mais Populares</div>
+        <canvas id="harmonyChart" height="200"></canvas>
+      </div>
+      <div class="chart-wrapper fade-target" style="padding: 24px;">
+        <div class="chart-title" style="font-size: 1rem;">Paletas por Estação</div>
+        <canvas id="seasonChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMBINAÇÕES MÁGICAS ===== -->
+<section id="combinacoes">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">✨ Combinações</div>
+      <h2 class="section-title">Combinações que Nunca Falham</h2>
+      <p class="section-desc">Fórmulas testadas e aprovadas por artesãs do mundo todo — escolha a sua favorita.</p>
+    </div>
+
+    <div class="combo-filter">
+      <button class="filter-btn active" onclick="filterCombos('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCombos('iniciante', this)">Iniciante</button>
+      <button class="filter-btn" onclick="filterCombos('intermediario', this)">Intermediário</button>
+      <button class="filter-btn" onclick="filterCombos('avancado', this)">Avançado</button>
+    </div>
+
+    <div class="combos-grid" id="combosGrid">
+      <!-- Gerado por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== FERRAMENTA GERADORA ===== -->
+<section id="ferramenta">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">🛠️ Ferramenta</div>
+      <h2 class="section-title">Gerador de Paleta Personalizada</h2>
+      <p class="section-desc">Escolha uma cor base e descubra combinações harmoniosas geradas automaticamente para o seu projeto.</p>
+    </div>
+
+    <div class="tool-container fade-target">
+      <div class="tool-row">
+        <div class="tool-col">
+          <label class="tool-label">Cor Base</label>
+          <div class="color-picker-wrap">
+            <input type="color" class="color-input" id="baseColor" value="#9E4A6B" />
+            <input type="text" class="tool-input" id="baseColorHex" value="#9E4A6B" style="flex:1" placeholder="#000000" />
+          </div>
+        </div>
+        <div class="tool-col">
+          <label class="tool-label">Tipo de Harmonia</label>
+          <select class="tool-select" id="harmonyType">
+            <option value="complementar">Complementar</option>
+            <option value="analogas">Análogas</option>
+            <option value="triadica">Triádica</option>
+            <option value="monocromatica">Monocromática</option>
+            <option value="tetradica">Tetrádica</option>
+          </select>
+        </div>
+        <div class="tool-col">
+          <label class="tool-label">Estilo do Projeto</label>
+          <select class="tool-select" id="projectStyle">
+            <option value="boho">Boho Chic</option>
+            <option value="cottagecore">Cottagecore</option>
+            <option value="vintage">Vintage</option>
+            <option value="minimalista">Minimalista</option>
+            <option value="colorido">Colorido & Pop</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="generate-btn" onclick="generatePalette()">🎨 Gerar Paleta</button>
+
+      <div class="result-palette" id="resultPalette"></div>
+
+      <div id="paletteAdvice" style="margin-top: 20px; padding: 16px; background: var(--cream); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--text-mid); display: none;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DICAS PRÁTICAS ===== -->
+<section id="dicas">
+  <div class="container">
+    <div class="section-header fade-target">
+      <div class="section-tag">💡 Dicas</div>
+      <h2 class="section-title">Dicas Práticas de Mestre</h2>
+      <p class="section-desc">Segredos das artesãs mais experientes para nunca mais errar na escolha das cores.</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card fade-target">
+        <div class="tip-number">01</div>
+        <h3>A Regra dos 60-30-10</h3>
+        <p>Use 60% da cor dominante, 30% da cor secundária e 10% de destaque. Esta proporção cria equilíbrio visual em qualquer projeto, do mais simples ao mais complexo.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">02</div>
+        <h3>Sempre Adicione um Neutro</h3>
+        <p>Creme, bege, cinza ou branco funcionam como "respiração" visual. Um neutro entre cores vibrantes evita sobrecarga e dá sofisticação ao conjunto.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">03</div>
+        <h3>Teste com Amostras Pequenas</h3>
+        <p>Antes de comprar metros de fio, faça um quadradinho de cada cor juntas. Cores que parecem perfeitas separadas podem criar dissonância quando combinadas.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">04</div>
+        <h3>Observe a Luz Natural</h3>
+        <p>As cores mudam drasticamente sob luz artificial. Sempre avalie sua paleta à luz do dia para ver as cores reais — especialmente importante para peças de vestuário.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">05</div>
+        <h3>Inspire-se na Natureza</h3>
+        <p>Tire uma foto de uma flor, pôr do sol ou paisagem que você ama. A natureza nunca erra nas combinações de cores — use como referência para sua paleta.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">06</div>
+        <h3>Máximo 3-4 Cores por Projeto</h3>
+        <p>Mais de 4 cores principais cria caos visual. Para projetos maiores, use variações de tom da mesma cor em vez de adicionar novas cores ao conjunto.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">07</div>
+        <h3>Foto em Preto e Branco</h3>
+        <p>Fotografe seus fios em preto e branco. Se as cores ficarem muito parecidas em tons de cinza, elas não terão contraste suficiente — adicione uma mais clara ou escura.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">08</div>
+        <h3>Variegado + Sólido</h3>
+        <p>Ao usar fio variegado, retire uma cor que já aparece nele para o fio sólido. Isso cria coesão automática e faz a paleta parecer intencional e profissional.</p>
+      </div>
+
+      <div class="tip-card fade-target">
+        <div class="tip-number">09</div>
+        <h3>Considere o Ponto</h3>
+        <p>Pontos texturizados ficam melhores em cores sólidas ou monocromáticas. Pontos simples como meia malha permitem paletas mais ousadas e multicoloridas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">🧶 Crochê & Cores</div>
+  <p>Guia Encantado de Combinações de Cores para Crochê — criado com amor para artesãs que querem transformar fios em arte.</p>
+  <div class="footer-links">
+    <a href="#teoria">Teoria das Cores</a>
+    <a href="#sazonais">Paletas Sazonais</a>
+    <a href="#estilos">Estilos</a>
+    <a href="#tendencias">Tendências 2025</a>
+    <a href="#ferramenta">Gerador</a>
+  </div>
+  <p style="margin-top: 20px; font-size: 0.75rem; opacity: 0.5;">Baseado em pesquisas de tendências 2024–2025 · Pantone Color of the Year · Comunidades internacionais de crochê</p>
+</footer>
+
+<!-- ===== COPY TOAST ===== -->
+<div id="copyToast">✓ Código copiado!</div>
+
+<script>
+// ===== DADOS DAS COMBINAÇÕES =====
+const combosData = [
+  { name: "Mocha + Creme + Cobre", colors: ["#8B5E3C","#FDF5E6","#B87333"], vibe: "Café Aconchegante", use: "Mantas, cardigãs, acessórios de outono", level: "iniciante" },
+  { name: "Bordô + Mostarda + Verde Floresta", colors: ["#800020","#D4A017","#228B22"], vibe: "Colheita de Outono", use: "Granny squares, throws, decoração", level: "intermediario" },
+  { name: "Lavanda + Sálvia + Creme", colors: ["#B19CD9","#A9B89E","#FDF5E6"], vibe: "Jardim Vintage", use: "Xales, roupas de bebê, presentes", level: "iniciante" },
+  { name: "Laranja Queimado + Petróleo + Ferrugem", colors: ["#CC5500","#008080","#B7410E"], vibe: "Pôr do Sol Boho", use: "Bolsas, wall hangings, acessórios", level: "intermediario" },
+  { name: "Mocha + Rosa Neon + Verde Lima", colors: ["#8B5E3C","#FF1493","#32CD32"], vibe: "Neutro com Pop Moderno", use: "Acessórios, decoração, peças statement", level: "avancado" },
+  { name: "Vinho + Vermelho + Bordô", colors: ["#722F37","#CC0000","#800020"], vibe: "Joias Preciosas", use: "Projetos natalinos, presentes especiais", level: "iniciante" },
+  { name: "Creme + Cinza Claro + Blush", colors: ["#FDF5E6","#D3D3D3","#F2C1B6"], vibe: "Minimalismo Romântico", use: "Decoração escandinava, cestos, almofadas", level: "iniciante" },
+  { name: "Azul Marinho + Branco + Coral", colors: ["#001F54","#FFFFFF","#FF6B6B"], vibe: "Náutico Moderno", use: "Bolsas de praia, tops de verão, acessórios", level: "intermediario" },
+  { name: "Turquesa + Coral + Amarelo Sol", colors: ["#4ECDC4","#FF6B6B","#FFE66D"], vibe: "Festa Tropical", use: "Acessórios coloridos, amigurumis, festas", level: "avancado" },
+  { name: "Chocolate + Rosa Empoeirado + Bege", colors: ["#4E3629","#C48B9F","#F5F5DC"], vibe: "Conforto Vintage", use: "Mantas bebê, cestos, cardigãs suaves", level: "iniciante" },
+  { name: "Oliva + Terracota + Ocre", colors: ["#708238","#B7410E","#D4A017"], vibe: "Terra & Fogo", use: "Peças boho, tapetes, decoração rústica", level: "intermediario" },
+  { name: "Blush → Rosa → Vinho", colors: ["#F2C1B6","#D4849A","#800020"], vibe: "Gradiente Romântico", use: "Xales ombré, mantas degradê, peças statement", level: "avancado" },
+];
+
+// ===== RENDERIZAR COMBINAÇÕES =====
+function renderCombos(filter = 'todos') {
+  const grid = document.getElementById('combosGrid');
+  grid.innerHTML = '';
+  const filtered = filter === 'todos' ? combosData : combosData.filter(c => c.level === filter);
+  
+  filtered.forEach(combo => {
+    const levelLabels = { iniciante: 'Iniciante', intermediario: 'Intermediário', avancado: 'Avançado' };
+    const card = document.createElement('div');
+    card.className = 'combo-card';
+    card.dataset.level = combo.level;
+    
+    const bar = combo.colors.map(c => `<div class="swatch" style="background:${c}; flex: 1;"></div>`).join('');
+    const hexRow = combo.colors.map(c => `<span class="hex-badge tooltip" style="background:${c}" data-tip="Clique para copiar" onclick="copyHex('${c}')">${c}</span>`).join('');
+    
+    card.innerHTML = `
+      <div class="combo-bar">${bar}</div>
+      <div class="combo-body">
+        <div class="combo-header">
+          <div class="combo-name">${combo.name}</div>
+          <span class="combo-level level-${combo.level}">${levelLabels[combo.level]}</span>
+        </div>
+        <div class="combo-desc">${combo.vibe}</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">${hexRow}</div>
+        <div class="combo-use"><strong>Ideal para:</strong> ${combo.use}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterCombos(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCombos(filter);
+}
+
+// ===== PALETAS SAZONAIS =====
+function showSeason(season, btn) {
+  document.querySelectorAll('.season-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.season-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('season-' + season).classList.add('active');
+}
+
+// ===== COPIAR HEX =====
+function copyHex(hex) {
+  navigator.clipboard.writeText(hex).then(() => {
+    const toast = document.getElementById('copyToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+}
+
+// ===== GRÁFICOS =====
+window.addEventListener('load', () => {
+  // Gráfico de barras principal
+  const ctx = document.getElementById('colorChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Mantas', 'Vestuário', 'Acessórios', 'Bebê', 'Decoração', 'Bolsas'],
+      datasets: [
+        { label: 'Tons Terrosos', data: [85, 60, 70, 30, 80, 75], backgroundColor: 'rgba(139,94,60,0.8)', borderRadius: 6 },
+        { label: 'Pastéis', data: [60, 75, 65, 90, 55, 50], backgroundColor: 'rgba(242,193,182,0.8)', borderRadius: 6 },
+        { label: 'Vibrantes', data: [40, 55, 80, 45, 50, 85], backgroundColor: 'rgba(78,205,196,0.8)', borderRadius: 6 },
+        { label: 'Neutros', data: [70, 80, 60, 70, 75, 60], backgroundColor: 'rgba(210,180,140,0.8)', borderRadius: 6 },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // Gráfico de rosca - harmonias
+  const ctx2 = document.getElementById('harmonyChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'doughnut',
+    data: {
+      labels: ['Análogas', 'Neutro+Destaque', 'Monocromático', 'Complementar', 'Triádica', 'Gradiente'],
+      datasets: [{
+        data: [30, 25, 18, 12, 8, 7],
+        backgroundColor: ['#A9B89E','#D2B48C','#8B5E3C','#9E4A6B','#D4A017','#4ECDC4'],
+        borderWidth: 2, borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+    }
+  });
+
+  // Gráfico de radar - estações
+  const ctx3 = document.getElementById('seasonChart').getContext('2d');
+  new Chart(ctx3, {
+    type: 'radar',
+    data: {
+      labels: ['Terrosos', 'Pastéis', 'Vibrantes', 'Neutros', 'Escuros', 'Metálicos'],
+      datasets: [
+        { label: 'Primavera', data: [30, 90, 70, 50, 10, 20], borderColor: '#F4A8CF', backgroundColor: 'rgba(244,168,207,0.15)', pointBackgroundColor: '#F4A8CF' },
+        { label: 'Verão', data: [20, 60, 95, 40, 5, 15], borderColor: '#FFE66D', backgroundColor: 'rgba(255,230,109,0.15)', pointBackgroundColor: '#FFE66D' },
+        { label: 'Outono', data: [90, 20, 40, 60, 50, 60], borderColor: '#B7410E', backgroundColor: 'rgba(183,65,14,0.15)', pointBackgroundColor: '#B7410E' },
+        { label: 'Inverno', data: [50, 10, 20, 70, 85, 75], borderColor: '#001F54', backgroundColor: 'rgba(0,31,84,0.15)', pointBackgroundColor: '#001F54' },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } } },
+      scales: { r: { beginAtZero: true, max: 100, ticks: { display: false }, grid: { color: 'rgba(0,0,0,0.08)' } } }
+    }
+  });
+});
+
+// ===== GERADOR DE PALETA =====
+function hexToHsl(hex) {
+  let r = parseInt(hex.slice(1,3),16)/255;
+  let g = parseInt(hex.slice(3,5),16)/255;
+  let b = parseInt(hex.slice(5,7),16)/255;
+  const max = Math.max(r,g,b), min = Math.min(r,g,b);
+  let h, s, l = (max+min)/2;
+  if (max === min) { h = s = 0; }
+  else {
+    const d = max - min;
+    s = l > 0.5 ? d/(2-max-min) : d/(max+min);
+    switch(max) {
+      case r: h = ((g-b)/d + (g<b?6:0))/6; break;
+      case g: h = ((b-r)/d + 2)/6; break;
+      case b: h = ((r-g)/d + 4)/6; break;
+    }
+  }
+  return [h*360, s*100, l*100];
+}
+
+function hslToHex(h, s, l) {
+  h /= 360; s /= 100; l /= 100;
+  let r, g, b;
+  if (s === 0) { r = g = b = l; }
+  else {
+    const hue2rgb = (p,q,t) => {
+      if (t<0) t+=1; if (t>1) t-=1;
+      if (t<1/6) return p+(q-p)*6*t;
+      if (t<1/2) return q;
+      if (t<2/3) return p+(q-p)*(2/3-t)*6;
+      return p;
+    };
+    const q = l < 0.5 ? l*(1+s) : l+s-l*s;
+    const p = 2*l-q;
+    r = hue2rgb(p,q,h+1/3);
+    g = hue2rgb(p,q,h);
+    b = hue2rgb(p,q,h-1/3);
+  }
+  return '#' + [r,g,b].map(x => Math.round(x*255).toString(16).padStart(2,'0')).join('');
+}
+
+const colorNames = {
+  boho: ['Terracota','Ocre','Musgo','Creme','Cobre','Siena'],
+  cottagecore: ['Sálvia','Blush','Marfim','Azul Céu','Castanho','Lavanda'],
+  vintage: ['Vinho Rosa','Dourado','Azul Aço','Esmeralda','Creme Antigo','Pêssego'],
+  minimalista: ['Branco Suave','Cinza Claro','Carvão','Creme','Taupe','Linho'],
+  colorido: ['Coral Vivo','Amarelo Sol','Turquesa','Lavanda Pop','Rosa Neon','Lima'],
+};
+
+function generatePalette() {
+  const hex = document.getElementById('baseColor').value;
+  const harmony = document.getElementById('harmonyType').value;
+  const style = document.getElementById('projectStyle').value;
+  const [h, s, l] = hexToHsl(hex);
+  
+  let colors = [];
+  
+  if (harmony === 'complementar') {
+    colors = [hex, hslToHex((h+180)%360, s, l), hslToHex(h, s*0.3, 90), hslToHex((h+180)%360, s*0.5, 70)];
+  } else if (harmony === 'analogas') {
+    colors = [hslToHex((h-30+360)%360, s, l), hex, hslToHex((h+30)%360, s, l), hslToHex(h, s*0.2, 92)];
+  } else if (harmony === 'triadica') {
+    colors = [hex, hslToHex((h+120)%360, s, l), hslToHex((h+240)%360, s, l), hslToHex(h, s*0.15, 93)];
+  } else if (harmony === 'monocromatica') {
+    colors = [hslToHex(h, s, Math.min(l+30, 90)), hex, hslToHex(h, s, Math.max(l-20, 10)), hslToHex(h, s*0.4, Math.min(l+45, 95))];
+  } else if (harmony === 'tetradica') {
+    colors = [hex, hslToHex((h+90)%360, s, l), hslToHex((h+180)%360, s, l), hslToHex((h+270)%360, s, l)];
+  }
+  
+  const names = colorNames[style] || colorNames.boho;
+  const container = document.getElementById('resultPalette');
+  container.innerHTML = '';
+  
+  colors.forEach((c, i) => {
+    const item = document.createElement('div');
+    item.className = 'result-color';
+    item.innerHTML = `
+      <div class="result-circle tooltip" style="background:${c}" data-tip="Clique para copiar" onclick="copyHex('${c}')"></div>
+      <div class="result-hex">${c}</div>
+      <div class="result-name">${names[i % names.length]}</div>
+    `;
+    container.appendChild(item);
+  });
+
+  const adviceMap = {
+    complementar: '💡 Cores complementares criam contraste máximo. Use a cor base em 70% do projeto e o complementar como destaque.',
+    analogas: '💡 Cores análogas criam harmonia natural. Perfeitas para projetos relaxantes — adicione um neutro para equilibrar.',
+    triadica: '💡 Paleta triádica é vibrante e equilibrada. Use uma cor como dominante e as outras duas como acentos.',
+    monocromatica: '💡 Paleta monocromática é sofisticada e coesa. Varie as texturas do ponto para adicionar interesse visual.',
+    tetradica: '💡 Paleta tetrádica é complexa e rica. Deixe uma cor dominar (50%) para evitar sobrecarga visual.',
+  };
+  
+  const advice = document.getElementById('paletteAdvice');
+  advice.textContent = adviceMap[harmony];
+  advice.style.display = 'block';
+}
+
+// Sincronizar color picker com input de texto
+document.getElementById('baseColor').addEventListener('input', e => {
+  document.getElementById('baseColorHex').value = e.target.value;
+});
+document.getElementById('baseColorHex').addEventListener('input', e => {
+  if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+    document.getElementById('baseColor').value = e.target.value;
+  }
+});
+
+// ===== INTERSECTION OBSERVER =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-target').forEach(el => observer.observe(el));
+
+// ===== INIT =====
+renderCombos();
+generatePalette();
+</script>
+</body>
+</html>
